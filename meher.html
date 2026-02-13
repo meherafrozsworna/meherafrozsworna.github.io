@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meher Afroz - Academic Homepage</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #0f3460;
+            --highlight: #e94560;
+            --text: #2d2d2d;
+            --text-light: #666;
+            --bg: #fafafa;
+            --card-bg: #ffffff;
+            --border: #e0e0e0;
+            --shadow: rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 1.2rem 0;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+            padding: 0 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--highlight);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--highlight);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 4rem;
+            animation: fadeIn 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: sticky;
+            top: 120px;
+            height: fit-content;
+        }
+
+        .profile-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1.5rem;
+            border: 4px solid var(--card-bg);
+            box-shadow: 0 8px 24px var(--shadow), 0 0 0 1px var(--border);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 12px 32px rgba(233, 69, 96, 0.2), 0 0 0 1px var(--border);
+        }
+
+        .sidebar h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        .sidebar .affiliation {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+        }
+
+        .sidebar .tagline {
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .sidebar .location {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .social-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            padding: 0.5rem;
+            border-radius: 6px;
+        }
+
+        .social-links a:hover {
+            background: var(--bg);
+            color: var(--highlight);
+            transform: translateX(5px);
+        }
+
+        .social-links .icon {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            animation: fadeIn 0.8s ease-out 0.4s both;
+        }
+
+        .section {
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .section-title::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 40px;
+            background: linear-gradient(180deg, var(--highlight), var(--accent));
+            border-radius: 2px;
+        }
+
+        .bio {
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: var(--text);
+            margin-bottom: 2rem;
+        }
+
+        .bio a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s ease;
+        }
+
+        .bio a:hover {
+            border-bottom-color: var(--accent);
+        }
+
+        .research-interests {
+            background: linear-gradient(135deg, #f5f7fa 0%, #f0f4f8 100%);
+            padding: 1.8rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--highlight);
+            margin-bottom: 2rem;
+        }
+
+        .research-interests strong {
+            color: var(--primary);
+        }
+
+        /* News Items */
+        .news-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .news-item {
+            display: flex;
+            gap: 1.5rem;
+            padding: 1.2rem;
+            background: var(--card-bg);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            animation: slideInLeft 0.6s ease-out both;
+        }
+
+        .news-item:nth-child(1) { animation-delay: 0.1s; }
+        .news-item:nth-child(2) { animation-delay: 0.15s; }
+        .news-item:nth-child(3) { animation-delay: 0.2s; }
+        .news-item:nth-child(4) { animation-delay: 0.25s; }
+        .news-item:nth-child(5) { animation-delay: 0.3s; }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .news-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px var(--shadow);
+            border-color: var(--highlight);
+        }
+
+        .news-date {
+            font-weight: 700;
+            color: var(--accent);
+            min-width: 80px;
+            font-family: 'DM Sans', monospace;
+            font-size: 0.9rem;
+        }
+
+        .news-content {
+            flex: 1;
+        }
+
+        .emoji {
+            display: inline-block;
+            font-size: 1.1rem;
+            margin-right: 0.3rem;
+        }
+
+        /* Publications */
+        .pub-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+
+        .pub-item {
+            padding: 1.5rem;
+            background: var(--card-bg);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            animation: slideInLeft 0.6s ease-out both;
+        }
+
+        .pub-item:nth-child(1) { animation-delay: 0.1s; }
+        .pub-item:nth-child(2) { animation-delay: 0.2s; }
+        .pub-item:nth-child(3) { animation-delay: 0.3s; }
+        .pub-item:nth-child(4) { animation-delay: 0.4s; }
+        .pub-item:nth-child(5) { animation-delay: 0.5s; }
+
+        .pub-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 24px var(--shadow);
+            border-color: var(--highlight);
+        }
+
+        .pub-venue {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        .pub-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.6rem;
+            line-height: 1.5;
+        }
+
+        .pub-title a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .pub-title a:hover {
+            color: var(--highlight);
+        }
+
+        .pub-authors {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .pub-authors .highlight-author {
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        /* Awards */
+        .award-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .award-item {
+            display: flex;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #fff9e6 0%, #fff5cc 100%);
+            border-radius: 10px;
+            border-left: 4px solid #ffc107;
+            transition: all 0.3s ease;
+        }
+
+        .award-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 20px rgba(255, 193, 7, 0.2);
+        }
+
+        .award-date {
+            font-weight: 700;
+            color: #f57c00;
+            min-width: 80px;
+        }
+
+        /* Education & Internships */
+        .timeline-item {
+            padding: 1.5rem;
+            background: var(--card-bg);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-left: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, var(--accent), var(--highlight));
+            border-radius: 2px;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 20px var(--shadow);
+        }
+
+        .timeline-date {
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .timeline-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.4rem;
+        }
+
+        .timeline-location {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .sidebar {
+                position: relative;
+                top: 0;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .social-links {
+                align-items: center;
+            }
+
+            nav ul {
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 2rem 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .news-item {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .news-date {
+                min-width: auto;
+            }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Selection */
+        ::selection {
+            background: var(--highlight);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#about">Homepage</a></li>
+            <li><a href="#about">About Me</a></li>
+            <li><a href="#news">News</a></li>
+            <li><a href="#publications">Publications</a></li>
+            <li><a href="#awards">Honors and Awards</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#experience">Work Experience</a></li>
+            <li><a href="#teaching">Teaching</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <img src="meher.png" alt="Profile Photo" class="profile-img">
+            
+            <h1>Meher Afroz</h1>
+            <p class="affiliation">Stony Brook University</p>
+            
+            <div class="tagline">
+                Ph.D. Student @SBU. Focusing on web accessibility and security for visually impaired users.
+            </div>
+            
+            <div class="location">
+                <span class="icon">📍</span>
+                New York, USA
+            </div>
+            
+            <div class="social-links">
+                <a href="mailto:meafroz@cs.stonybrook.edu">
+                    <span class="icon">✉️</span>
+                    Email
+                </a>
+                <a href="mailto:meherafroz6331@gmail.com">
+                    <span class="icon">✉️</span>
+                    Personal Email
+                </a>
+                <a href="https://www.researchgate.net/profile/Meher-Afroz-2" target="_blank">
+                    <span class="icon">🔬</span>
+                    ResearchGate
+                </a>
+                <a href="https://linkedin.com/in/meher-afroz-45889314a" target="_blank">
+                    <span class="icon">💼</span>
+                    LinkedIn
+                </a>
+                <a href="https://scholar.google.com/citations?user=G2Y-Fz0AAAAJ&hl=en" target="_blank">
+                    <span class="icon">🎓</span>
+                    Google Scholar
+                </a>
+                <a href="tel:+16319493800">
+                    <span class="icon">📱</span>
+                    +1 (631) 949-3800
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- About Section -->
+            <section id="about" class="section">
+                <div class="bio">
+                    I am a Ph.D. student in the <a href="https://www.cs.stonybrook.edu" target="_blank">Department of Computer Science</a>, 
+                    <a href="https://www.stonybrook.edu" target="_blank">Stony Brook University</a>, working under the supervision of 
+                    Dr. <a href="https://www3.cs.stonybrook.edu/~omar/" target="_blank">Omar Chowdhury</a>. I received my Bachelor's degree in 
+                    Computer Science & Engineering from <a href="https://www.buet.ac.bd" target="_blank">Bangladesh University of Engineering 
+                    and Technology (BUET)</a> in 2022, graduating with a CGPA of 3.76/4.00.
+                </div>
+                
+                <div class="research-interests">
+                    My research focuses on <strong>web accessibility</strong> and its intersection with <strong>security</strong> for 
+                    visually impaired users. I seek to answer a fundamental question: <em>If we were to redesign the Web from scratch 
+                    to be more inclusive for blind and low-vision users, what would it look like?</em> My work involves conducting 
+                    measurement analysis for accessibility issues and security vulnerabilities on web snapshot archives, developing 
+                    tools to detect and repair these issues, and leveraging agentic systems to create safer, more inclusive web 
+                    interactions. This multidisciplinary approach bridges <strong>Software Engineering</strong>, <strong>Security</strong>, 
+                    <strong>Accessibility</strong>, and <strong>Human-Computer Interaction</strong> to enhance the digital experience 
+                    for millions of visually impaired individuals worldwide.
+                </div>
+            </section>
+
+            <!-- News Section -->
+            <section id="news" class="section">
+                <h2 class="section-title">🔥 News</h2>
+                <div class="news-list">
+                    <div class="news-item">
+                        <span class="news-date">2024.06</span>
+                        <div class="news-content">Started research on Web Accessibility for Blind and Low Vision People</div>
+                    </div>
+                    <div class="news-item">
+                        <span class="news-date">2024.05</span>
+                        <div class="news-content">Joined as Research Assistant at Stony Brook University</div>
+                    </div>
+                    <div class="news-item">
+                        <span class="news-date">2024.01</span>
+                        <div class="news-content"><span class="emoji">🎉</span>Paper accepted by Journal of Network and Systems Management</div>
+                    </div>
+                    <div class="news-item">
+                        <span class="news-date">2023.12</span>
+                        <div class="news-content">Completed MSc in Computer Science with CGPA: 3.67/4.00</div>
+                    </div>
+                    <div class="news-item">
+                        <span class="news-date">2023.08</span>
+                        <div class="news-content">Started Ph.D. at Stony Brook University</div>
+                    </div>
+                    <div class="news-item">
+                        <span class="news-date">2022.11</span>
+                        <div class="news-content">Ended position at IQVIA as Data Science Engineer</div>
+                    </div>
+                    <div class="news-item">
+                        <span class="news-date">2022.05</span>
+                        <div class="news-content"><span class="emoji">🎉</span>Graduated from BUET with CGPA 3.76/4.00</div>
+                    </div>
+                    <div class="news-item">
+                        <span class="news-date">2022.05</span>
+                        <div class="news-content">Joined IQVIA as Data Science Engineer (Remote)</div>
+                    </div>
+                    <div class="news-item">
+                        <span class="news-date">2022.04</span>
+                        <div class="news-content"><span class="emoji">🏆</span>Second Runner-up at HerWILL Datathon by BDOC</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Publications Section -->
+            <section id="publications" class="section">
+                <h2 class="section-title">📝 Publications</h2>
+                <div class="pub-list">
+                    <div class="pub-item">
+                        <span class="pub-venue">Journal 2024</span>
+                        <div class="pub-title">
+                            <a href="https://doi.org/10.21203/rs.3.rs-2216855/v1" target="_blank">On Feature Selection Algorithms for Effective Botnet Detection</a>
+                        </div>
+                        <div class="pub-authors">
+                            <span class="highlight-author">Afroz, M.</span>, Ibnath, M., Rahman, A., Sultana, J., Rab, R.
+                        </div>
+                        <div style="margin-top: 0.5rem; font-size: 0.85rem; color: var(--text-light);">
+                            Journal of Network and Systems Management (2024)
+                        </div>
+                    </div>
+
+                    <div class="pub-item">
+                        <span class="pub-venue">UNET 2022</span>
+                        <div class="pub-title">
+                            <a href="#" target="_blank">On Feature Selection Algorithms for Effective Botnet Detection</a>
+                        </div>
+                        <div class="pub-authors">
+                            <span class="highlight-author">Afroz, M.</span>, Ibnath, M., Rahman, A., Sultana, J., Rab, R.
+                        </div>
+                        <div style="margin-top: 0.5rem; font-size: 0.85rem; color: var(--text-light);">
+                            International Conference on Ubiquitous Networking (UNET-2022), Montreal, Canada
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Awards Section -->
+            <section id="awards" class="section">
+                <h2 class="section-title">🏆 Honors and Awards</h2>
+                <div class="award-list">
+                    <div class="award-item">
+                        <span class="award-date">2022</span>
+                        <div><strong>Second Runner-up</strong> at HerWILL Datathon by BDOC - Developed a machine learning model to predict taxi counts for traffic analysis (competed with 200+ teams)</div>
+                    </div>
+                    <div class="award-item">
+                        <span class="award-date">2018-2022</span>
+                        <div><strong>Dean's List Scholarship</strong> from Bangladesh University of Engineering and Technology - Awarded for outstanding academic performance in Level-II, Level-III, and Level-IV</div>
+                    </div>
+                    <div class="award-item">
+                        <span class="award-date">2016</span>
+                        <div><strong>Higher Secondary School Certificate Scholarship</strong> - General Scholarship</div>
+                    </div>
+                    <div class="award-item">
+                        <span class="award-date">2014</span>
+                        <div><strong>Secondary School Certificate Scholarship</strong> - Talent Pool Scholarship</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Education Section -->
+            <section id="education" class="section">
+                <h2 class="section-title">📖 Education</h2>
+                <div class="timeline-item">
+                    <div class="timeline-date">Fall 2023 - Present</div>
+                    <div class="timeline-title">Ph.D. in Computer Science</div>
+                    <div class="timeline-location">Stony Brook University, New York, USA</div>
+                    <div style="margin-top: 0.5rem; color: var(--text-light); font-size: 0.9rem;">
+                        Supervisor: Dr. Omar Chowdhury
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Fall 2023 - Fall 2025</div>
+                    <div class="timeline-title">M.Sc. in Computer Science</div>
+                    <div class="timeline-location">Stony Brook University, New York, USA</div>
+                    <div style="margin-top: 0.5rem; color: var(--text-light); font-size: 0.9rem;">
+                        CGPA: 3.67/4.00
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Feb 2017 - May 2022</div>
+                    <div class="timeline-title">B.Sc. in Computer Science & Engineering</div>
+                    <div class="timeline-location">Bangladesh University of Engineering and Technology (BUET), Dhaka, Bangladesh</div>
+                    <div style="margin-top: 0.5rem; color: var(--text-light); font-size: 0.9rem;">
+                        CGPA: 3.76/4.00
+                    </div>
+                </div>
+            </section>
+
+            <!-- Work Experience Section -->
+            <section id="experience" class="section">
+                <h2 class="section-title">💼 Work Experience</h2>
+                <div class="timeline-item">
+                    <div class="timeline-date">May 2024 - Present</div>
+                    <div class="timeline-title">Research Assistant</div>
+                    <div class="timeline-location">Stony Brook University, New York, USA</div>
+                    <div style="margin-top: 0.8rem; color: var(--text); font-size: 0.95rem; line-height: 1.6;">
+                        Working on web accessibility and security for blind and low-vision users. Developing tools to detect and repair accessibility and security issues using agentic systems, LLMs, and web crawlers.
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">May 2022 - Nov 2023</div>
+                    <div class="timeline-title">Data Science Engineer (Remote)</div>
+                    <div class="timeline-location">IQVIA, North Carolina, USA</div>
+                    <div style="margin-top: 0.8rem; color: var(--text); font-size: 0.95rem; line-height: 1.6;">
+                        Worked on "Next Best Action," one of the company's core products. Built recommendation algorithms and contributed to large-scale data science projects in the pharmaceutical industry.
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Dec 2021 - March 2022</div>
+                    <div class="timeline-title">Software Engineering Intern (Remote)</div>
+                    <div class="timeline-location">MAINFRAME LABS LTD, Dhaka, Bangladesh</div>
+                </div>
+            </section>
+
+            <!-- Teaching Experience Section -->
+            <section id="teaching" class="section">
+                <h2 class="section-title">👩‍🏫 Teaching Experience</h2>
+                <div class="timeline-item">
+                    <div class="timeline-date">Fall 2023 - Spring 2024</div>
+                    <div class="timeline-title">Teaching Assistant</div>
+                    <div class="timeline-location">Stony Brook University, Department of Computer Science, New York, USA</div>
+                    <div style="margin-top: 0.8rem; color: var(--text); font-size: 0.95rem; line-height: 1.6;">
+                        <strong>Courses:</strong> Programming Abstractions, Introduction to Networking, Discrete Mathematics
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Nov 2022 - March 2023</div>
+                    <div class="timeline-title">Lecturer</div>
+                    <div class="timeline-location">Bangladesh University of Engineering and Technology (BUET), Department of CSE, Dhaka, Bangladesh</div>
+                    <div style="margin-top: 0.8rem; color: var(--text); font-size: 0.95rem; line-height: 1.6;">
+                        Instructed 300+ students in core courses including Computer Networks, Data Structures and Algorithms, and Object-Oriented Programming.
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Add smooth scrolling animation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll-triggered animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
