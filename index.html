@@ -538,6 +538,7 @@
             <li><a href="#about">About Me</a></li>
             <li><a href="#news">News</a></li>
             <li><a href="#publications">Publications</a></li>
+            <li><a href="#research">Research</a></li>
             <li><a href="#awards">Honors and Awards</a></li>
             <li><a href="#education">Education</a></li>
             <li><a href="#experience">Work Experience</a></li>
@@ -556,7 +557,7 @@
             <p class="affiliation">Stony Brook University</p>
             
             <div class="tagline">
-                Ph.D. Student @SBU. Focusing on web accessibility and security for visually impaired users.
+                Ph.D. Student @SBU. Internet measurement, web accessibility, and web security.
             </div>
             
             <div class="location">
@@ -565,13 +566,9 @@
             </div>
             
             <div class="social-links">
-                <a href="mailto:meafroz@cs.stonybrook.edu">
-                    <span class="icon">✉️</span>
-                    Email
-                </a>
                 <a href="mailto:meherafroz6331@gmail.com">
                     <span class="icon">✉️</span>
-                    Personal Email
+                    Email
                 </a>
                 <a href="https://www.researchgate.net/profile/Meher-Afroz-2" target="_blank">
                     <span class="icon">🔬</span>
@@ -605,18 +602,16 @@
                     <a href="https://www.stonybrook.edu" target="_blank">Stony Brook University</a>, working under the supervision of 
                     Dr. <a href="https://www3.cs.stonybrook.edu/~omar/" target="_blank">Omar Chowdhury</a>. I received my Bachelor's degree in 
                     Computer Science & Engineering from <a href="https://www.buet.ac.bd" target="_blank">Bangladesh University of Engineering 
-                    and Technology (BUET)</a> in 2022, graduating with a CGPA of 3.76/4.00.
+                    and Technology (BUET)</a> in 2022 (CGPA 3.76/4.00), and an M.S. in Computer Science from Stony Brook University in 2025 (CGPA 3.67/4.00).
                 </div>
                 
                 <div class="research-interests">
-                    My research focuses on <strong>web accessibility</strong> and its intersection with <strong>security</strong> for 
-                    visually impaired users. I seek to answer a fundamental question: <em>If we were to redesign the Web from scratch 
-                    to be more inclusive for blind and low-vision users, what would it look like?</em> My work involves conducting 
-                    measurement analysis for accessibility issues and security vulnerabilities on web snapshot archives, developing 
-                    tools to detect and repair these issues, and leveraging agentic systems to create safer, more inclusive web 
-                    interactions. This multidisciplinary approach bridges <strong>Software Engineering</strong>, <strong>Security</strong>, 
-                    <strong>Accessibility</strong>, and <strong>Human-Computer Interaction</strong> to enhance the digital experience 
-                    for millions of visually impaired individuals worldwide.
+                    My research is in <strong>Internet measurement</strong>, <strong>web accessibility</strong>, and
+                    <strong>web security</strong>. I measure the web at scale and validate each finding against ground truth.
+                    My first-author paper at <strong>ACM IMC '26</strong> analyzes 2.2 million archived homepages of 100K websites
+                    over three decades, and my follow-up study audits 1,869 U.S. university websites against WCAG 2.1 AA.
+                    I am now building an LLM-based agentic system that automatically detects and repairs web accessibility issues.
+                    My work combines large-scale crawling, careful statistics, and cross-checking with multiple tools.
                 </div>
             </section>
 
@@ -625,8 +620,24 @@
                 <h2 class="section-title">🔥 News</h2>
                 <div class="news-list">
                     <div class="news-item">
+                        <span class="news-date">2026.10</span>
+                        <div class="news-content"><span class="emoji">🎉</span>Paper published at ACM IMC '26, Karlsruhe, Germany</div>
+                    </div>
+                    <div class="news-item">
+                        <span class="news-date">2026.08</span>
+                        <div class="news-content">Started building an LLM-based agentic system for web accessibility</div>
+                    </div>
+                    <div class="news-item">
+                        <span class="news-date">2026.01</span>
+                        <div class="news-content">Started a study of accessibility across 1,869 U.S. university websites</div>
+                    </div>
+                    <div class="news-item">
+                        <span class="news-date">2025.12</span>
+                        <div class="news-content">Completed M.S. in Computer Science with CGPA: 3.67/4.00</div>
+                    </div>
+                    <div class="news-item">
                         <span class="news-date">2024.06</span>
-                        <div class="news-content">Started research on Web Accessibility for Blind and Low Vision People</div>
+                        <div class="news-content">Started research on accessibility trends over three decades</div>
                     </div>
                     <div class="news-item">
                         <span class="news-date">2024.05</span>
@@ -637,15 +648,11 @@
                         <div class="news-content"><span class="emoji">🎉</span>Paper accepted by Journal of Network and Systems Management</div>
                     </div>
                     <div class="news-item">
-                        <span class="news-date">2023.12</span>
-                        <div class="news-content">Completed MSc in Computer Science with CGPA: 3.67/4.00</div>
-                    </div>
-                    <div class="news-item">
                         <span class="news-date">2023.08</span>
                         <div class="news-content">Started Ph.D. at Stony Brook University</div>
                     </div>
                     <div class="news-item">
-                        <span class="news-date">2022.11</span>
+                        <span class="news-date">2023.08</span>
                         <div class="news-content">Ended position at IQVIA as Data Science Engineer</div>
                     </div>
                     <div class="news-item">
@@ -668,29 +675,77 @@
                 <h2 class="section-title">📝 Publications</h2>
                 <div class="pub-list">
                     <div class="pub-item">
-                        <span class="pub-venue">Journal 2024</span>
-                        <div class="pub-title">
-                            <a href="https://doi.org/10.21203/rs.3.rs-2216855/v1" target="_blank">On Feature Selection Algorithms for Effective Botnet Detection</a>
-                        </div>
-                        <div class="pub-authors">
-                            <span class="highlight-author">Afroz, M.</span>, Ibnath, M., Rahman, A., Sultana, J., Rab, R.
-                        </div>
+                        <span class="pub-venue">IMC 2026</span>
+                        <div class="pub-title"><a href="https://doi.org/10.1145/3777912.3839806" target="_blank">The Long Road to Web Accessibility: Three Decades of Retrospective Analysis</a></div>
+                        <div class="pub-authors"><span class="highlight-author">Afroz, M.</span>, Pirwani Dar, M. D., Chowdhury, O.</div>
                         <div style="margin-top: 0.5rem; font-size: 0.85rem; color: var(--text-light);">
-                            Journal of Network and Systems Management (2024)
+                            ACM Internet Measurement Conference (IMC '26), Karlsruhe, Germany, 2026, pp. 389-415
+                        </div>
+                    </div>
+
+                    <div class="pub-item">
+                        <span class="pub-venue">Journal 2024</span>
+                        <div class="pub-title"><a href="https://doi.org/10.1007/s10922-024-09817-9" target="_blank">On Feature Selection Algorithms for Effective Botnet Detection</a></div>
+                        <div class="pub-authors"><span class="highlight-author">Afroz, M.</span>, Ibnath, M., Rahman, A., Sultana, J., Rab, R.</div>
+                        <div style="margin-top: 0.5rem; font-size: 0.85rem; color: var(--text-light);">
+                            Journal of Network and Systems Management 32(2):43 (2024)
                         </div>
                     </div>
 
                     <div class="pub-item">
                         <span class="pub-venue">UNET 2022</span>
-                        <div class="pub-title">
-                            <a href="#" target="_blank">On Feature Selection Algorithms for Effective Botnet Detection</a>
-                        </div>
-                        <div class="pub-authors">
-                            <span class="highlight-author">Afroz, M.</span>, Ibnath, M., Rahman, A., Sultana, J., Rab, R.
-                        </div>
+                        <div class="pub-title"><a href="https://doi.org/10.1007/978-3-031-29419-8_19" target="_blank">On Feature Selection Algorithms for Effective Botnet Detection</a></div>
+                        <div class="pub-authors"><span class="highlight-author">Afroz, M.</span>, Ibnath, M., Rahman, A., Sultana, J., Rab, R.</div>
                         <div style="margin-top: 0.5rem; font-size: 0.85rem; color: var(--text-light);">
-                            International Conference on Ubiquitous Networking (UNET-2022), Montreal, Canada
+                            International Conference on Ubiquitous Networking (UNet '22), Montreal, Canada, LNCS, Springer, 2023
                         </div>
+                    </div>
+
+                    <div class="pub-item">
+                        <span class="pub-venue">Under Review</span>
+                        <div class="pub-title">State of Readiness: Assessing Web Accessibility at U.S. Universities Ahead of the ADA Title II Deadline</div>
+                        <div class="pub-authors"><span class="highlight-author">Afroz, M.</span>, Bekos, P., Chowdhury, O.</div>
+                        <div style="margin-top: 0.5rem; font-size: 0.85rem; color: var(--text-light);">
+                            Under submission at ACM IMC 2027
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Research Section -->
+            <section id="research" class="section">
+                <h2 class="section-title">🔬 Research</h2>
+                <div class="timeline-item">
+                    <div class="timeline-date">Aug 2026 - Present</div>
+                    <div class="timeline-title">Agentic System for Web Accessibility</div>
+                    <div class="timeline-location">Supervisor: Dr. Omar Chowdhury, Stony Brook University</div>
+                    <div style="margin-top: 0.8rem; color: var(--text); font-size: 0.95rem; line-height: 1.6;">
+                        Building an LLM-based agentic system that automatically detects and repairs web accessibility issues, reducing the need for manual human effort.
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Jan 2026 - Sep 2026</div>
+                    <div class="timeline-title">Accessibility of Educational Websites</div>
+                    <div class="timeline-location">Supervisor: Dr. Omar Chowdhury, Stony Brook University</div>
+                    <div style="margin-top: 0.8rem; color: var(--text); font-size: 0.95rem; line-height: 1.6;">
+                        Audited the homepages and internal pages of 1,869 U.S. universities against WCAG 2.1 AA, the ADA Title II web standard. Under submission at ACM IMC 2027.
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Jun 2024 - Dec 2025</div>
+                    <div class="timeline-title">Accessibility Trends over Three Decades</div>
+                    <div class="timeline-location">Supervisor: Dr. Omar Chowdhury, Stony Brook University</div>
+                    <div style="margin-top: 0.8rem; color: var(--text); font-size: 0.95rem; line-height: 1.6;">
+                        Measured how web accessibility evolved over three decades by crawling 2.2M archived homepages of 100K websites from the Wayback Machine. Published at ACM IMC '26.
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Mar 2021 - May 2022</div>
+                    <div class="timeline-title">Feature Selection Algorithms for Effective Botnet Detection</div>
+                    <div class="timeline-location">Supervisor: Dr. A.K.M. Ashikur Rahman, BUET</div>
+                    <div style="margin-top: 0.8rem; color: var(--text); font-size: 0.95rem; line-height: 1.6;">
+                        Extracted flow-based features from pcap traces, measured each feature's effect on botnet detection, and proposed feature-selection heuristics and feature grouping to reduce complexity.
                     </div>
                 </div>
             </section>
@@ -755,11 +810,11 @@
                     <div class="timeline-title">Research Assistant</div>
                     <div class="timeline-location">Stony Brook University, New York, USA</div>
                     <div style="margin-top: 0.8rem; color: var(--text); font-size: 0.95rem; line-height: 1.6;">
-                        Working on web accessibility and security for blind and low-vision users. Developing tools to detect and repair accessibility and security issues using agentic systems, LLMs, and web crawlers.
+                        Conducting large-scale web measurement and accessibility research. Building crawlers and statistical analyses on GCP and AWS, and developing LLM-based agentic systems to detect and repair accessibility issues.
                     </div>
                 </div>
                 <div class="timeline-item">
-                    <div class="timeline-date">May 2022 - Nov 2023</div>
+                    <div class="timeline-date">May 2022 - Aug 2023</div>
                     <div class="timeline-title">Data Science Engineer (Remote)</div>
                     <div class="timeline-location">IQVIA, North Carolina, USA</div>
                     <div style="margin-top: 0.8rem; color: var(--text); font-size: 0.95rem; line-height: 1.6;">
